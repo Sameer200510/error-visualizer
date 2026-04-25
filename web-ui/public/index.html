@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Visualizar | Compiler Front-end</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><span class="highlight">Error</span> Visualizar</h1>
+            <p>Write your C-like code and witness the semantics engine in action.</p>
+        </header>
+        
+        <main class="workspace">
+            <!-- Code Editor Section -->
+            <div class="editor-pane glass-panel">
+                <div class="pane-header">
+                    <h2>Editor (temp.c)</h2>
+                    <div class="actions">
+                        <button id="compileBtn" class="btn primary">
+                            <span class="btn-text">Compile & Run</span>
+                            <div class="loader hidden" id="spinner"></div>
+                        </button>
+                    </div>
+                </div>
+                <textarea id="codeInput" class="code-area custom-scrollbar" autocomplete="off" spellcheck="false">int main() {
+    int a = 10;
+    int b = a / 0; // Semantic Error: Division by zero!
+    
+    int a = 20; // Semantic Error: Duplicate declaration
+    
+    return c; // Semantic Error: Undeclared variable 'c'
+}</textarea>
+            </div>
+
+            <!-- Output Terminal Section -->
+            <div class="terminal-pane glass-panel">
+                <div class="pane-header terminal-header">
+                    <h2>Compiler Output</h2>
+                    <div class="status-indicator">
+                        <div class="dot idle" id="statusDot"></div>
+                        <span id="statusText">Ready</span>
+                    </div>
+                </div>
+                <div class="terminal-window custom-scrollbar" id="terminalOutput">
+                    Welcome to the Error Visualizar Console...
+Waiting for your command...
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
