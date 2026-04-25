@@ -1,0 +1,19 @@
+# Compiled output / binaries
+*.exe
+*.o
+*.out
+lex.yy.c
+parser.tab.c
+parser.tab.h
+
+# Node.js
+web-ui/node_modules/
+web-ui/package-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
