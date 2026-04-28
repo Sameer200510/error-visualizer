@@ -19,7 +19,9 @@ app.post('/compile', (req, res) => {
     }
 
     const tempFilePath = path.join(__dirname, 'temp.c');
-    const compilerPath = path.join(__dirname, '..', 'compiler.exe');
+    const isWindows = process.platform === "win32";
+    const binaryName = isWindows ? 'compiler.exe' : 'compiler';
+    const compilerPath = path.join(__dirname, '..', binaryName);
 
     // 1. Write the code to a temporary C file
     fs.writeFile(tempFilePath, code, (err) => {

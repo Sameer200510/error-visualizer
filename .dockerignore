@@ -1,0 +1,11 @@
+node_modules
+.git
+.gitignore
+compiler.exe
+*.pdf
+web-ui/node_modules
+web-ui/temp.c
+lex.yy.c
+parser.tab.c
+parser.tab.h
+compiler
