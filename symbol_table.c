@@ -11,6 +11,7 @@ typedef struct {
     char type[20];
     int initialized;
     int line_decl;
+    char value[50];
 } Symbol;
 
 Symbol sym_table[MAX_SYMBOLS];
@@ -37,6 +38,7 @@ void insert_symbol(const char* name, const char* type, int initialized, int line
         strcpy(sym_table[sym_count].type, type);
         sym_table[sym_count].initialized = initialized;
         sym_table[sym_count].line_decl = line;
+        strcpy(sym_table[sym_count].value, "0"); // Default value
         sym_count++;
     }
 }
@@ -54,4 +56,21 @@ void set_initialized(const char* name) {
     if(idx != -1) {
         sym_table[idx].initialized = 1;
     }
+}
+
+void update_symbol_value(const char* name, const char* value) {
+    int idx = lookup_symbol(name);
+    if(idx != -1 && value != NULL) {
+        strncpy(sym_table[idx].value, value, 49);
+        sym_table[idx].value[49] = '\0';
+        sym_table[idx].initialized = 1;
+    }
+}
+
+const char* get_symbol_value(const char* name) {
+    int idx = lookup_symbol(name);
+    if(idx != -1) {
+        return sym_table[idx].value;
+    }
+    return NULL;
 }

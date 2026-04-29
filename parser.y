@@ -54,6 +54,7 @@ declaration:
     }
     | type ID ASSIGN expr SEMI {
         insert_symbol($2, $<str>1, 1, @2.first_line, @2.first_column);
+        update_symbol_value($2, $4);
     }
     | type error SEMI { yyerror("Invalid variable declaration"); yyerrok; }
     ;
@@ -61,7 +62,7 @@ declaration:
 assignment:
     ID ASSIGN expr SEMI {
         check_declaration($1, @1.first_line, @1.first_column);
-        set_initialized($1);
+        update_symbol_value($1, $3);
     }
     | ID ASSIGN error SEMI { yyerror("Invalid assignment structure"); yyerrok; }
     ;
@@ -72,18 +73,42 @@ type:
     ;
 
 expr:
-    expr PLUS term { $<str>$ = "expr"; }
-    | expr MINUS term { $<str>$ = "expr"; }
+    expr PLUS term { 
+        double v1 = atof($1);
+        double v2 = atof($3);
+        char buf[50];
+        sprintf(buf, "%g", v1 + v2);
+        $<str>$ = strdup(buf);
+    }
+    | expr MINUS term { 
+        double v1 = atof($1);
+        double v2 = atof($3);
+        char buf[50];
+        sprintf(buf, "%g", v1 - v2);
+        $<str>$ = strdup(buf);
+    }
     | term { $<str>$ = $1; }
     ;
 
 term:
-    term MUL factor { $<str>$ = "expr"; }
+    term MUL factor { 
+        double v1 = atof($1);
+        double v2 = atof($3);
+        char buf[50];
+        sprintf(buf, "%g", v1 * v2);
+        $<str>$ = strdup(buf);
+    }
     | term DIV factor {
-        if ($3 != NULL && (strcmp($3, "0") == 0 || strcmp($3, "0.0") == 0)) {
+        if ($3 != NULL && (atof($3) == 0)) {
             report_error("Semantic", @3.first_line, @3.first_column, "Division by zero is not allowed");
+            $<str>$ = "0";
+        } else {
+            double v1 = atof($1);
+            double v2 = atof($3);
+            char buf[50];
+            sprintf(buf, "%g", v1 / v2);
+            $<str>$ = strdup(buf);
         }
-        $<str>$ = "expr";
     }
     | factor { $<str>$ = $1; }
     ;
@@ -91,11 +116,12 @@ term:
 factor:
     ID {
         check_declaration($1, @1.first_line, @1.first_column);
-        $<str>$ = "id";
+        const char* val = get_symbol_value($1);
+        $<str>$ = val ? strdup(val) : strdup("0");
     }
     | NUM_INT { $<str>$ = $1; }
     | NUM_FLOAT { $<str>$ = $1; }
-    | LPAREN expr RPAREN { $<str>$ = "expr"; }
+    | LPAREN expr RPAREN { $<str>$ = $2; }
     ;
 
 %%
